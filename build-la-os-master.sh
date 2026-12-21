@@ -3,47 +3,30 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-WORK_DIR="${HOME}/la-os-master-build"
+WORK_DIR="${WORK_DIR:-/tmp/la-os-master-build}"
+OUT_DIR="${OUT_DIR:-${HOME}/la-os-out}"
 BROWSER_CHOICE="${BROWSER_CHOICE:-firefox-esr}"
 
-FREE_GB=$(df -BG "${HOME}" | awk 'NR==2 {gsub("G",""); print $4}')
-if [ "${FREE_GB}" -lt 18 ]; then
-  echo "[ERROR] कम से कम 18-20 GB खाली जगह चाहिए। अभी उपलब्ध: ${FREE_GB} GB"
-  exit 1
-fi
-
-FS_TYPE=$(df -T "${HOME}" | awk 'NR==2 {print $2}')
-if [ "${FS_TYPE}" = "fuseblk" ] || [ "${FS_TYPE}" = "ntfs" ] || [ "${FS_TYPE}" = "vfat" ]; then
-  echo "[ERROR] Windows (NTFS/FAT) पार्टीशन पर Linux ISO बिल्ड नहीं होता। इसे ext4 होम फ़ोल्डर में चलाएँ।"
+FREE_GB=$(df -BG / | awk 'NR==2 {gsub("G",""); print $4}')
+if [ "${FREE_GB}" -lt 15 ]; then
+  echo "[ERROR] कम से कम 15 GB खाली जगह चाहिए। अभी उपलब्ध: ${FREE_GB} GB"
   exit 1
 fi
 
 rm -rf "${WORK_DIR}"
-mkdir -p "${WORK_DIR}"
+mkdir -p "${WORK_DIR}" "${OUT_DIR}"
 cd "${WORK_DIR}"
 
-echo "[LA OS] Configuring Debian 13 (Trixie) Live Build..."
+echo "[LA OS] Configuring Official Debian 13 (Trixie) Live Build..."
 lb config \
   --mode debian \
   --distribution trixie \
   --architecture amd64 \
   --archive-areas "main contrib non-free non-free-firmware" \
-  --mirror-bootstrap "http://deb.debian.org/debian/" \
-  --mirror-chroot "http://deb.debian.org/debian/" \
-  --mirror-binary "http://deb.debian.org/debian/" \
-  --parent-mirror-bootstrap "http://deb.debian.org/debian/" \
-  --parent-mirror-chroot "http://deb.debian.org/debian/" \
-  --parent-mirror-binary "http://deb.debian.org/debian/" \
-  --security false \
   --apt-source-archives false \
   --binary-images iso-hybrid \
   --debian-installer false \
   --bootappend-live "boot=live components quiet splash locales=en_US.UTF-8 zswap.enabled=1"
-
-# Debian 13 (Trixie) की सही Security Repository जोड़ें
-mkdir -p config/archives
-echo "deb http://security.debian.org/debian-security trixie-security main contrib non-free non-free-firmware" > config/archives/trixie-security.list.chroot
-echo "deb http://security.debian.org/debian-security trixie-security main contrib non-free non-free-firmware" > config/archives/trixie-security.list.binary
 
 mkdir -p config/package-lists
 cat << 'EOF' > config/package-lists/la-os-core.list.chroot
@@ -56,7 +39,6 @@ xserver-xorg-input-libinput
 lightdm
 lightdm-gtk-greeter
 openbox
-obconf
 picom
 tint2
 rofi
@@ -119,12 +101,12 @@ libreoffice-impress
 libreoffice-gtk3
 atril
 vlc
-viewnior
+ristretto
 galculator
 flameshot
-clipit
+diodon
 xarchiver
-p7zip-full
+7zip
 unzip
 fonts-noto-core
 fonts-lohit-deva
@@ -136,11 +118,10 @@ jq
 python3
 geany
 zram-tools
-preload
 mesa-va-drivers
 EOF
 
-mkdir -p config/packages.chroot
+mkdir -p config/packages.chroot config/archives
 if ls "${SCRIPT_DIR}/packages-offline"/*.deb >/dev/null 2>&1; then
   cp "${SCRIPT_DIR}/packages-offline"/*.deb config/packages.chroot/
   echo "[LA OS] Added offline browser/packages from packages-offline/."
@@ -254,7 +235,11 @@ EOF
 chmod +x config/hooks/live/020-safe-graphics.hook.binary
 
 echo "[LA OS] Starting lb build..."
-sudo lb build
+if [ "$(id -u)" -eq 0 ]; then
+  lb build
+else
+  sudo lb build
+fi
 
 ISO_BUILT=$(ls live-image-*.iso *.iso 2>/dev/null | head -n1 || true)
 if [ -z "${ISO_BUILT}" ]; then
@@ -263,7 +248,7 @@ if [ -z "${ISO_BUILT}" ]; then
 fi
 
 ISO_OUT="LA-OS-SAROTECH-v1.iso"
-mv "${ISO_BUILT}" "${ISO_OUT}"
-sha256sum "${ISO_OUT}" > "LA-OS-SAROTECH-v1.sha256"
+mv "${ISO_BUILT}" "${OUT_DIR}/${ISO_OUT}"
+(cd "${OUT_DIR}" && sha256sum "${ISO_OUT}" > "LA-OS-SAROTECH-v1.sha256")
 
-echo "[LA OS] Build Complete: ${WORK_DIR}/${ISO_OUT}"
+echo "[LA OS] Build Complete: ${OUT_DIR}/${ISO_OUT}"
