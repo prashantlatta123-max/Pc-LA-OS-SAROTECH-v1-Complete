@@ -24,11 +24,23 @@ cd "${WORK_DIR}"
 
 echo "[LA OS] Configuring Debian 13 (Trixie) Live Build..."
 lb config \
+  --mode debian \
   --distribution trixie \
   --architecture amd64 \
   --archive-areas "main contrib non-free non-free-firmware" \
+  --mirror-bootstrap "http://deb.debian.org/debian/" \
+  --mirror-chroot "http://deb.debian.org/debian/" \
+  --mirror-chroot-security "http://security.debian.org/debian-security/" \
+  --mirror-binary "http://deb.debian.org/debian/" \
+  --mirror-binary-security "http://security.debian.org/debian-security/" \
+  --parent-mirror-bootstrap "http://deb.debian.org/debian/" \
+  --parent-mirror-chroot "http://deb.debian.org/debian/" \
+  --parent-mirror-chroot-security "http://security.debian.org/debian-security/" \
+  --parent-mirror-binary "http://deb.debian.org/debian/" \
+  --parent-mirror-binary-security "http://security.debian.org/debian-security/" \
+  --debootstrap-options "--keyring=/usr/share/keyrings/debian-archive-keyring.gpg" \
   --binary-images iso-hybrid \
-  --debian-installer live \
+  --debian-installer false \
   --bootappend-live "boot=live components quiet splash locales=en_US.UTF-8 zswap.enabled=1"
 
 mkdir -p config/package-lists
@@ -242,8 +254,14 @@ chmod +x config/hooks/live/020-safe-graphics.hook.binary
 echo "[LA OS] Starting lb build..."
 sudo lb build
 
+ISO_BUILT=$(ls live-image-*.iso *.iso 2>/dev/null | head -n1 || true)
+if [ -z "${ISO_BUILT}" ]; then
+  echo "[ERROR] ISO file was not generated."
+  exit 1
+fi
+
 ISO_OUT="LA-OS-SAROTECH-v1.iso"
-mv live-image-amd64.hybrid.iso "${ISO_OUT}"
+mv "${ISO_BUILT}" "${ISO_OUT}"
 sha256sum "${ISO_OUT}" > "LA-OS-SAROTECH-v1.sha256"
 
 echo "[LA OS] Build Complete: ${WORK_DIR}/${ISO_OUT}"
