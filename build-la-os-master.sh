@@ -38,7 +38,6 @@ lb config \
   --parent-mirror-chroot-security "http://security.debian.org/debian-security/" \
   --parent-mirror-binary "http://deb.debian.org/debian/" \
   --parent-mirror-binary-security "http://security.debian.org/debian-security/" \
-  --debootstrap-options "--keyring=/usr/share/keyrings/debian-archive-keyring.gpg" \
   --binary-images iso-hybrid \
   --debian-installer false \
   --bootappend-live "boot=live components quiet splash locales=en_US.UTF-8 zswap.enabled=1"
