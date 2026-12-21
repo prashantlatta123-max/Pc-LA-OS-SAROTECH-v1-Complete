@@ -34,31 +34,30 @@ jobs:
           sudo docker image prune --all --force || true
           df -h
 
-      - name: 3. Install live-build and Debian 13 tooling
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y live-build debootstrap debian-archive-keyring squashfs-tools xorriso mtools dosfstools
-          if [ ! -f /usr/share/debootstrap/scripts/trixie ]; then
-            sudo ln -s /usr/share/debootstrap/scripts/sid /usr/share/debootstrap/scripts/trixie
-          fi
-
-      - name: 4. Build LA OS Universal ISO
+      - name: 3. Build LA OS Universal ISO inside Debian 13 Container
         env:
           BROWSER_CHOICE: ${{ github.event.inputs.browser_choice }}
         run: |
+          mkdir -p "${HOME}/la-os-out"
           chmod +x build-la-os-master.sh
-          ./build-la-os-master.sh
+          sudo docker run --rm --privileged \
+            -e BROWSER_CHOICE="${BROWSER_CHOICE}" \
+            -e OUT_DIR="/out" \
+            -v "${PWD}:/src" \
+            -v "${HOME}/la-os-out:/out" \
+            debian:trixie \
+            bash -c "apt-get update && apt-get install -y live-build debootstrap squashfs-tools xorriso mtools dosfstools ca-certificates curl && /src/build-la-os-master.sh"
 
-      - name: 5. Prepare Release Assets (Auto-split if > 1.95 GB for GitHub 2GB limit)
+      - name: 4. Prepare Release Assets (Auto-split if > 1.95 GB)
         run: |
           mkdir -p dist
-          ISO="${HOME}/la-os-master-build/LA-OS-SAROTECH-v1.iso"
-          SHA="${HOME}/la-os-master-build/LA-OS-SAROTECH-v1.sha256"
+          ISO="${HOME}/la-os-out/LA-OS-SAROTECH-v1.iso"
+          SHA="${HOME}/la-os-out/LA-OS-SAROTECH-v1.sha256"
           cp "${SHA}" dist/
           SIZE_MB=$(du -m "${ISO}" | awk '{print $1}')
           echo "Built ISO size: ${SIZE_MB} MB"
           if [ "${SIZE_MB}" -gt 1950 ]; then
-            echo "ISO exceeds 1950 MB; splitting into 1400 MB parts for GitHub Release..."
+            echo "ISO exceeds 1950 MB; splitting into 1400 MB parts..."
             split -b 1400M "${ISO}" dist/LA-OS-SAROTECH-v1.iso.part-
             printf "ISO 2GB se bada tha isliye parts me split kiya gaya hai.\nLinux/Mac: cat LA-OS-SAROTECH-v1.iso.part-* > LA-OS-SAROTECH-v1.iso\nWindows CMD: copy /b LA-OS-SAROTECH-v1.iso.part-aa + LA-OS-SAROTECH-v1.iso.part-ab LA-OS-SAROTECH-v1.iso\n" > dist/HOW-TO-JOIN.txt
           else
@@ -66,7 +65,7 @@ jobs:
           fi
           ls -lh dist/
 
-      - name: 6. Publish to GitHub Releases
+      - name: 5. Publish to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.inputs.release_tag }}
