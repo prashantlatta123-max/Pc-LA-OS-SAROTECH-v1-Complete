@@ -30,17 +30,20 @@ lb config \
   --archive-areas "main contrib non-free non-free-firmware" \
   --mirror-bootstrap "http://deb.debian.org/debian/" \
   --mirror-chroot "http://deb.debian.org/debian/" \
-  --mirror-chroot-security "http://security.debian.org/debian-security/" \
   --mirror-binary "http://deb.debian.org/debian/" \
-  --mirror-binary-security "http://security.debian.org/debian-security/" \
   --parent-mirror-bootstrap "http://deb.debian.org/debian/" \
   --parent-mirror-chroot "http://deb.debian.org/debian/" \
-  --parent-mirror-chroot-security "http://security.debian.org/debian-security/" \
   --parent-mirror-binary "http://deb.debian.org/debian/" \
-  --parent-mirror-binary-security "http://security.debian.org/debian-security/" \
+  --security false \
+  --apt-source-archives false \
   --binary-images iso-hybrid \
   --debian-installer false \
   --bootappend-live "boot=live components quiet splash locales=en_US.UTF-8 zswap.enabled=1"
+
+# Debian 13 (Trixie) की सही Security Repository जोड़ें
+mkdir -p config/archives
+echo "deb http://security.debian.org/debian-security trixie-security main contrib non-free non-free-firmware" > config/archives/trixie-security.list.chroot
+echo "deb http://security.debian.org/debian-security trixie-security main contrib non-free non-free-firmware" > config/archives/trixie-security.list.binary
 
 mkdir -p config/package-lists
 cat << 'EOF' > config/package-lists/la-os-core.list.chroot
@@ -137,7 +140,7 @@ preload
 mesa-va-drivers
 EOF
 
-mkdir -p config/packages.chroot config/archives
+mkdir -p config/packages.chroot
 if ls "${SCRIPT_DIR}/packages-offline"/*.deb >/dev/null 2>&1; then
   cp "${SCRIPT_DIR}/packages-offline"/*.deb config/packages.chroot/
   echo "[LA OS] Added offline browser/packages from packages-offline/."
