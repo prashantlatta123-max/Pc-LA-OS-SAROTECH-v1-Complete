@@ -1,0 +1,25 @@
+configuration {
+  modi: "drun,run,window";
+  show-icons: true;
+  display-drun: "LA Apps";
+}
+* {
+  background-color: #0d2426;
+  text-color: #d9f3ea;
+  accent: #68c9a8;
+}
+window {
+  width: 520px;
+  border: 2px;
+  border-color: #68c9a8;
+  border-radius: 12px;
+  padding: 14px;
+}
+listview {
+  lines: 8;
+  columns: 2;
+}
+element selected {
+  background-color: #1c4747;
+  border-radius: 8px;
+}

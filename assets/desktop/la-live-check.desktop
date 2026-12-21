@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=LA Live Hardware Check
+Comment=Test Wi-Fi, Audio, Battery & RAM before installing
+Exec=/usr/local/bin/la-live-check.py
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;

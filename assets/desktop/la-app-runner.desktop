@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=LA OS Smart Installer
+Comment=Run or Install .apk, .exe, .deb, .AppImage
+Exec=/usr/local/bin/la-app-runner.sh %f
+Icon=application-x-executable
+Terminal=false
+Categories=Utility;
+MimeType=application/vnd.android.package-archive;application/x-ms-dos-executable;application/x-msi;application/vnd.appimage;application/vnd.debian.binary-package;

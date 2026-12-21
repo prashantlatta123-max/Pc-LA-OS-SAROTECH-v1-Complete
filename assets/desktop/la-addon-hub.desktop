@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=LA Add-on Hub
+Comment=Install Wine, Waydroid, Flatpak & Dev Packs On-Demand
+Exec=/usr/local/bin/la-addon-hub.py
+Icon=system-software-install
+Terminal=false
+Categories=System;

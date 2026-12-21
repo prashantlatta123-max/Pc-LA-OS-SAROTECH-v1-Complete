@@ -1,0 +1,31 @@
+@define-color la_bg #0c2122;
+@define-color la_panel #122d2f;
+@define-color la_fg #d9f3ea;
+@define-color la_accent #68c9a8;
+@define-color la_border #265252;
+
+window, dialog {
+  background-color: @la_bg;
+  color: @la_fg;
+  border-radius: 10px;
+}
+
+button {
+  background-color: @la_panel;
+  color: @la_fg;
+  border: 1px solid @la_border;
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+
+button:hover {
+  border-color: @la_accent;
+  background-color: #194042;
+}
+
+entry, textview, notebook > stack {
+  background-color: #0e2628;
+  color: @la_fg;
+  border-radius: 8px;
+  border: 1px solid @la_border;
+}

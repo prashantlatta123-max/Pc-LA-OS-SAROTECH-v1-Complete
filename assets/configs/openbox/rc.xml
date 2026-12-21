@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_config xmlns="http://openbox.org/3.4/rc">
+  <resistance>
+    <strength>10</strength>
+    <screen_edge_strength>20</screen_edge_strength>
+  </resistance>
+  <focus>
+    <focusNew>yes</focusNew>
+    <followMouse>no</followMouse>
+  </focus>
+  <placement>
+    <policy>Smart</policy>
+    <center>yes</center>
+  </placement>
+  <theme>
+    <name>Clearlooks</name>
+    <titleLayout>NLIMC</titleLayout>
+    <keepBorder>yes</keepBorder>
+    <animateIconify>no</animateIconify>
+  </theme>
+  <desktops>
+    <number>2</number>
+    <firstdesk>1</firstdesk>
+    <names>
+      <name>Workspace 1</name>
+      <name>Workspace 2</name>
+    </names>
+  </desktops>
+  <keyboard>
+    <keybind key="W-space">
+      <action name="Execute"><command>rofi -show drun</command></action>
+    </keybind>
+    <keybind key="W-e">
+      <action name="Execute"><command>pcmanfm</command></action>
+    </keybind>
+    <keybind key="W-Return">
+      <action name="Execute"><command>lxterminal</command></action>
+    </keybind>
+    <keybind key="W-i">
+      <action name="Execute"><command>/usr/local/bin/la-settings-ui.py</command></action>
+    </keybind>
+    <keybind key="W-Up">
+      <action name="Execute"><command>/usr/local/bin/la-window-mode.sh max</command></action>
+    </keybind>
+    <keybind key="W-Down">
+      <action name="Execute"><command>/usr/local/bin/la-window-mode.sh wide</command></action>
+    </keybind>
+    <keybind key="W-p">
+      <action name="Execute"><command>/usr/local/bin/la-window-mode.sh portrait</command></action>
+    </keybind>
+    <keybind key="W-Left">
+      <action name="Execute"><command>/usr/local/bin/la-window-mode.sh left</command></action>
+    </keybind>
+    <keybind key="W-Right">
+      <action name="Execute"><command>/usr/local/bin/la-window-mode.sh right</command></action>
+    </keybind>
+    <keybind key="W-S-r">
+      <action name="Execute"><command>/usr/local/bin/la-restart-shell.sh</command></action>
+    </keybind>
+    <keybind key="Print">
+      <action name="Execute"><command>flameshot gui</command></action>
+    </keybind>
+    <keybind key="A-Tab">
+      <action name="NextWindow"/>
+    </keybind>
+    <keybind key="A-F4">
+      <action name="Close"/>
+    </keybind>
+  </keyboard>
+</openbox_config>

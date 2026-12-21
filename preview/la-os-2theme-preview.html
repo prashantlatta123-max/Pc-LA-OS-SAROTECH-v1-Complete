@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LA OS — 2-Theme Preview (Normal Color &amp; Teal Mint Green)</title>
+  <style>
+    :root { --radius: 12px; --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body[data-theme="normal"] {
+      --bg: linear-gradient(155deg, #103c44 0%, #4e8092 42%, #eea28a 68%, #76a894 84%, #bad4c6 100%);
+      --panel: rgba(238, 244, 243, 0.94);
+      --border: #b7cecb;
+      --fg: #142426;
+      --muted: #4b6568;
+      --accent: #2b7a78;
+    }
+    body[data-theme="green"] {
+      --bg: linear-gradient(155deg, #071c1e 0%, #0e3436 38%, #1c5a52 68%, #388a76 88%, #6cba9e 100%);
+      --panel: rgba(13, 36, 38, 0.95);
+      --border: #2f6664;
+      --fg: #d9f3ea;
+      --muted: #8fb8ac;
+      --accent: #68c9a8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); }
+    body { min-height: 100vh; background: var(--bg); color: var(--fg); display: flex; flex-direction: column; justify-content: space-between; }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+    .topbar { margin: 10px 12px 0; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .workspace { flex: 1; padding: 18px; display: flex; justify-content: center; align-items: center; }
+    .win { width: 640px; max-width: 96vw; padding: 16px; transition: width 0.15s ease; }
+    .win.portrait { width: 340px; }
+    .win.max { width: 96vw; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    button { background: transparent; color: var(--fg); border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; cursor: pointer; font-weight: 600; font-size: 12px; }
+    button.active, button:hover { border-color: var(--accent); background: rgba(104, 201, 168, 0.18); }
+    .dock-wrap { display: flex; justify-content: center; padding-bottom: 12px; }
+    .dock { padding: 8px 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body data-theme="normal">
+  <header class="topbar panel">
+    <strong>LA OS • SAROTECH</strong>
+    <span>RAM: 338 MB / 1.9 GB (ZRAM Active) • AdGuard DNS</span>
+  </header>
+  <main class="workspace">
+    <section class="win panel" id="mainWin">
+      <h3>LA OS Settings (2-Theme Lite Edition)</h3>
+      <p style="font-size:12px; color:var(--muted); margin-top:4px;">राउंडेड एजेस, ज़ीरो-ब्लर, 2GB DDR3 RAM + HDD से DDR5 तक स्मूद</p>
+      <div class="row">
+        <button id="btnNormal" class="active" onclick="setTheme('normal')">1. Normal Color</button>
+        <button id="btnGreen" onclick="setTheme('green')">2. Teal Mint Green</button>
+      </div>
+      <div class="row">
+        <button onclick="setWin('wide')">Wide 16:9</button>
+        <button onclick="setWin('max')">Maximize</button>
+        <button onclick="setWin('portrait')">Portrait Mode</button>
+      </div>
+    </section>
+  </main>
+  <div class="dock-wrap">
+    <nav class="dock panel">
+      <button>Apps</button>
+      <button>Files</button>
+      <button>LibreOffice</button>
+      <button>Browser</button>
+      <button>Wine (.exe)</button>
+      <button>Android (.apk)</button>
+    </nav>
+  </div>
+  <script>
+    function setTheme(t) {
+      document.body.setAttribute('data-theme', t);
+      document.getElementById('btnNormal').classList.toggle('active', t === 'normal');
+      document.getElementById('btnGreen').classList.toggle('active', t === 'green');
+    }
+    function setWin(m) {
+      const w = document.getElementById('mainWin');
+      w.classList.remove('portrait', 'max');
+      if (m !== 'wide') w.classList.add(m);
+    }
+  </script>
+</body>
+</html>

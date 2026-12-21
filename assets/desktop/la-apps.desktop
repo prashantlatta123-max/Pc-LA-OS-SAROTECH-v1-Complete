@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=LA OS Apps
+Comment=Open Unified App Drawer
+Exec=rofi -show drun
+Icon=view-app-grid-symbolic
+Terminal=false
+Categories=System;

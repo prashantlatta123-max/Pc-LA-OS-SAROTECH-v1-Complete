@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+lxpolkit &
+numlockx on &
+dunst &
+nm-applet &
+blueman-applet &
+clipit &
+/usr/local/bin/la-universal-boot.sh &

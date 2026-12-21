@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=LA OS Settings
+Comment=Themes, Display, Network & Bridges
+Exec=/usr/local/bin/la-settings-ui.py
+Icon=preferences-system
+Terminal=false
+Categories=Settings;
