@@ -60,12 +60,7 @@ jobs:
           if [ "${SIZE_MB}" -gt 1950 ]; then
             echo "ISO exceeds 1950 MB; splitting into 1400 MB parts for GitHub Release..."
             split -b 1400M "${ISO}" dist/LA-OS-SAROTECH-v1.iso.part-
-            cat << 'EOF' > dist/HOW-TO-JOIN.txt
-यह ISO 2GB से थोड़ा बड़ा था इसलिए दो हिस्सों में अपलोड हुआ है।
-इन्हें वापस एक ISO बनाने के लिए:
-- Linux / Mac:  cat LA-OS-SAROTECH-v1.iso.part-* > LA-OS-SAROTECH-v1.iso
-- Windows CMD:  copy /b LA-OS-SAROTECH-v1.iso.part-aa + LA-OS-SAROTECH-v1.iso.part-ab LA-OS-SAROTECH-v1.iso
-EOF
+            printf "ISO 2GB se bada tha isliye parts me split kiya gaya hai.\nLinux/Mac: cat LA-OS-SAROTECH-v1.iso.part-* > LA-OS-SAROTECH-v1.iso\nWindows CMD: copy /b LA-OS-SAROTECH-v1.iso.part-aa + LA-OS-SAROTECH-v1.iso.part-ab LA-OS-SAROTECH-v1.iso\n" > dist/HOW-TO-JOIN.txt
           else
             cp "${ISO}" dist/
           fi
@@ -79,7 +74,7 @@ EOF
           body: |
             ## LA OS Universal Lite (SAROTECH)
             - **Base:** Debian 13 (Trixie) — UEFI & Legacy BIOS Bootable + Safe Graphics Fallback
-            - **Hardware:** DDR3 2GB/4GB RAM + HDD से DDR5 + SSD तक ऑटो-ऑप्टिमाइज़्ड
+            - **Hardware:** DDR3 2GB/4GB RAM + HDD se DDR5 + SSD tak auto-optimized
             - **Themes:** Normal Color & Teal Mint Green (Rounded, Zero-Blur)
             - **Browser:** ${{ github.event.inputs.browser_choice }}
             - **Pre-installed:** LibreOffice, PCManFM, VLC, Daily Drivers, Dev Basics
